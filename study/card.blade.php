@@ -10,13 +10,11 @@
 @section('content')
 <div class="study-wrapper">
 
-    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <a href="{{ route('folders.show', $folder) }}" class="btn btn-outline-secondary btn-sm">Выйти</a>
         <span class="text-muted small">{{ $progress['current'] }} / {{ $progress['total'] }}</span>
     </div>
 
-    {{-- Progress --}}
     <div class="progress mb-4">
         <div class="progress-bar bg-dark"
              style="width: {{ ($progress['current'] - 1) / max($progress['total'], 1) * 100 }}%"></div>
@@ -26,7 +24,6 @@
         {{ $folder->name }} &mdash; {{ strtoupper($folder->source_language) }} &rarr; {{ strtoupper($folder->target_language) }}
     </p>
 
-    {{-- Flip card --}}
     <div class="card-flip mb-4" id="flipCard" onclick="flipCard()">
         <div class="card-flip-inner" id="flipInner">
             <div class="card-front">
@@ -47,7 +44,6 @@
         </div>
     </div>
 
-    {{-- Rating buttons (shown after flip) --}}
     <div id="ratingBlock" style="display:none">
         <p class="text-center text-muted small mb-3">Оцените свой ответ:</p>
         <div class="row g-2">
