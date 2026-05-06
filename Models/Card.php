@@ -34,21 +34,15 @@ class Card extends Model
                ($this->next_review_at === null || $this->next_review_at->lte(now()));
     }
 
-    /**
-     * Алгоритм SM-2
-     * quality: 0 = полный провал, 5 = идеально
-     */
     public function applyReview(int $quality): void
     {
         $easinessBefore  = $this->easiness;
         $intervalBefore  = $this->interval;
 
-        // Новый коэффициент легкости
         $newEasiness = $this->easiness + (0.1 - (5 - $quality) * (0.08 + (5 - $quality) * 0.02));
         $newEasiness = max(1.3, $newEasiness);
 
         if ($quality < 3) {
-            // Неверный ответ — сброс
             $newRepetitions = 0;
             $newInterval    = 1;
         } else {
@@ -60,7 +54,6 @@ class Card extends Model
             };
         }
 
-        // Определяем статус
         $newStatus = match (true) {
             $newRepetitions === 0             => 'learning',
             $newRepetitions >= 1 && $newInterval < 21 => 'review',
